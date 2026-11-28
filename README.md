@@ -308,3 +308,5 @@ Potential improvements include:
 Math Kingdom 3D demonstrates how an existing two-dimensional educational game can be adapted into a three-dimensional environment while preserving its original gameplay concept.
 
 By combining mathematical challenges, procedural generation, terrain exploration, BFS pathfinding, finite state machines, and modular software architecture, the project provides a foundation for a more advanced educational adventure game.
+
+Link to ITCH - https://yvvvvvv.itch.io/mathkingdom3d
