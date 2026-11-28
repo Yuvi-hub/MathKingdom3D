@@ -1,0 +1,3 @@
+using UnityEngine;
+/// <summary>CharacterController movement, gravity and jumping on Unity Terrain.</summary>
+public class TerrainPlayer : MonoBehaviour {public Session Game;public LiveConfig Live;[SerializeField] float gravity=20,jumpSpeed=7;CharacterController cc;float vy;void Awake()=>cc=GetComponent<CharacterController>();void Update(){if(Game.State!=Session.Phase.Playing)return;var m=Controls.Move;if(cc.isGrounded&&vy<0)vy=-2;if(Controls.TakeJump()&&cc.isGrounded)vy=jumpSpeed;vy-=gravity*Time.deltaTime;cc.Move(new Vector3(m.x*Live.Speed,vy,m.y*Live.Speed)*Time.deltaTime);if(transform.position.y< -5)Game.Fail("Lost in the storm.");}}

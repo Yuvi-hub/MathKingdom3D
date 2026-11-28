@@ -1,0 +1,4 @@
+using System.Collections.Generic;
+using UnityEngine;
+/// <summary>Breadth-first search returns a shortest four-neighbour path or an empty list.</summary>
+public static class GridPath {public static List<Vector2Int> Find(bool[,] blocked,Vector2Int start,Vector2Int goal){var result=new List<Vector2Int>();int w=blocked.GetLength(0),h=blocked.GetLength(1);bool Valid(Vector2Int p)=>p.x>=0&&p.y>=0&&p.x<w&&p.y<h&&!blocked[p.x,p.y];if(!Valid(start)||!Valid(goal))return result;var q=new Queue<Vector2Int>();var prev=new Dictionary<Vector2Int,Vector2Int>();q.Enqueue(start);prev[start]=start;var dirs=new[]{Vector2Int.up,Vector2Int.down,Vector2Int.left,Vector2Int.right};while(q.Count>0){var p=q.Dequeue();if(p==goal){while(p!=start){result.Add(p);p=prev[p];}result.Add(start);result.Reverse();return result;}foreach(var d in dirs){var n=p+d;if(Valid(n)&&!prev.ContainsKey(n)){prev[n]=p;q.Enqueue(n);}}}return result;}}

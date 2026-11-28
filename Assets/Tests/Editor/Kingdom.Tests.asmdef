@@ -1,0 +1,1 @@
+{"name": "Kingdom.Tests", "references": ["Kingdom.Runtime"], "optionalUnityReferences": ["TestAssemblies"], "includePlatforms": ["Editor"]}
